@@ -1,0 +1,416 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BookNest India — Explore Books</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="3b42790057e546cd===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#012D1D',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#1B4332',
+        'on-primary-container': '#CFE8DA',
+        'secondary': '#006C4A',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#D3F7E5',
+        'on-secondary-container': '#004D34',
+        'tertiary': '#401B1B',
+        'on-tertiary': '#FFFFFF',
+        'warning': '#9A4D00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFF0DB',
+        'on-warning-container': '#6E3500',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#FCF9F4',
+        'on-background': '#1C1C19',
+        'surface': '#FCF9F4',
+        'surface-dim': '#DCDAD5',
+        'surface-bright': '#FCF9F4',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F6F3EE',
+        'surface-container': '#F0EDE9',
+        'surface-container-high': '#EBE8E3',
+        'surface-container-highest': '#E5E2DD',
+        'on-surface': '#1C1C19',
+        'surface-variant': '#DDE4DE',
+        'on-surface-variant': '#414844',
+        'outline': '#717973',
+        'outline-variant': '#C1C8C2',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col lg:flex-row">
+    <!-- Desktop Sidebar -->
+    <aside class="hidden lg:flex lg:flex-col lg:w-[260px] lg:shrink-0 min-h-screen bg-primary text-on-primary p-gutter-lg justify-between">
+      <div class="flex flex-col gap-gutter-xl">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-md bg-secondary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-on-secondary text-[22px]" aria-hidden="true">local_library</span>
+          </div>
+          <div>
+            <p class="font-headline text-headline-sm text-on-primary" data-design-text-token="headline-sm">BookNest India</p>
+            <p class="font-body text-body-sm text-on-primary-container" data-design-text-token="body-sm">Fergusson College, Pune</p>
+          </div>
+        </div>
+
+        <nav aria-label="Main navigation" class="flex flex-col gap-1.5">
+          <a href="../dashboard/Dashboard.html" class="flex items-center gap-3 min-h-[44px] px-3.5 py-2.5 rounded-md text-on-primary-container hover:bg-primary-container hover:text-on-primary transition-colors duration-state-change font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg">Dashboard</span>
+          </a>
+          <a href="../explore-books/ExploreBooks.html" class="flex items-center gap-3 min-h-[44px] px-3.5 py-2.5 rounded-md bg-secondary text-on-secondary font-label text-label-lg" aria-current="page">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">explore</span>
+            <span data-design-text-token="label-lg">Explore Books</span>
+          </a>
+          <a href="../my-borrowings/MyBorrowings.html" class="flex items-center justify-between min-h-[44px] px-3.5 py-2.5 rounded-md text-on-primary-container hover:bg-primary-container hover:text-on-primary transition-colors duration-state-change font-label text-label-lg">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu_book</span>
+              <span data-design-text-token="label-lg">My Borrowings</span>
+            </span>
+            <span class="inline-flex items-center justify-center min-w-6 h-6 px-1.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm tabular-nums">3</span>
+          </a>
+          <a href="#wishlist" class="flex items-center gap-3 min-h-[44px] px-3.5 py-2.5 rounded-md text-on-primary-container hover:bg-primary-container hover:text-on-primary transition-colors duration-state-change font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">favorite</span>
+            <span data-design-text-token="label-lg">Wishlist</span>
+          </a>
+          <a href="#categories" class="flex items-center gap-3 min-h-[44px] px-3.5 py-2.5 rounded-md text-on-primary-container hover:bg-primary-container hover:text-on-primary transition-colors duration-state-change font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">category</span>
+            <span data-design-text-token="label-lg">Categories</span>
+          </a>
+          <a href="#profile" class="flex items-center gap-3 min-h-[44px] px-3.5 py-2.5 rounded-md text-on-primary-container hover:bg-primary-container hover:text-on-primary transition-colors duration-state-change font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person</span>
+            <span data-design-text-token="label-lg">My Profile</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="pt-gutter-md border-t border-on-primary-container/20 flex items-center gap-3">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrAAL9CfwtKmIdvEFi5Zw49zUE6qwvf0fub-rVbgYa9l50E3T_64AkHxYOMZ_JnWGWHpzUOZ9fAKX-XC54Igo3jCSqkTd7dOJM1_MOlJ1bCU_ZW7PXN6Nbx-d7bEvu522ceLlcZmPd9jUTwl1tkhGWGVlQbZEuIgfpUOAnvaRLBuAu7Ra3dM9miE6pyJyRFw3sRrm4dbc6T429VKqikOu8yx6QSMI_E796_a4xLAJ01kLX4cu5gB" alt="Priya Sharma" class="w-10 h-10 rounded-full object-cover shrink-0 border border-on-primary-container/30" data-stitch-original-src="4a6e23d33c8d5b13===../../images/avatar_priya.jpg">
+        <div class="min-w-0">
+          <p class="font-label text-label-lg text-on-primary" data-design-text-token="label-lg">Priya Sharma</p>
+          <p class="font-body text-body-sm text-on-primary-container" data-design-text-token="body-sm">B.Tech CSE · Sem 6</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 min-w-0 px-gutter-md py-gutter-lg lg:px-gutter-xl lg:py-gutter-xl pb-24 lg:pb-gutter-xl">
+      <div class="max-w-[1120px] mx-auto flex flex-col gap-gutter-lg">
+        <header class="flex flex-col gap-1">
+          <h1 class="font-headline text-display-lg-mobile lg:text-headline-lg text-on-surface" data-design-text-token="headline-lg">Explore Books</h1>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Search across 14,820 academic, competitive exam, and regional literature titles.</p>
+        </header>
+
+        <!-- Search & Filter Bar -->
+        <section aria-label="Search and filters" class="bg-surface-container-lowest border border-outline-variant/60 rounded-lg p-gutter-md lg:p-gutter-lg shadow-[0_2px_12px_rgba(1,45,29,0.05)] flex flex-col gap-gutter-md">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+            <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="search" class="relative flex items-center md:col-span-6">
+              <span class="sr-only">Search by book title, author, or ISBN</span>
+              <span class="material-symbols-outlined absolute left-3.5 text-on-surface-variant text-[20px] pointer-events-none" aria-hidden="true">search</span>
+              <input id="catalog-search" type="search" placeholder="Search by book title, author, or ISBN..." class="min-h-[44px] w-full rounded-md border border-outline-variant bg-surface px-11 py-2.5 text-body-md text-on-surface placeholder:text-on-surface-variant/70 focus:border-secondary focus:outline-none focus:ring-2 focus:ring-secondary/20">
+            </label>
+
+            <div class="md:col-span-3">
+              <label for="language-filter" class="sr-only">Filter by language</label>
+              <select id="language-filter" class="min-h-[44px] w-full rounded-md border border-outline-variant bg-surface px-3.5 py-2.5 text-body-md text-on-surface focus:border-secondary focus:outline-none focus:ring-2 focus:ring-secondary/20">
+                <option value="all">All Languages</option>
+                <option value="English">English</option>
+                <option value="Hindi">Hindi (हिन्दी)</option>
+                <option value="Telugu">Telugu (తెలుగు)</option>
+                <option value="Tamil">Tamil (தமிழ்)</option>
+              </select>
+            </div>
+
+            <div class="md:col-span-3">
+              <label for="availability-filter" class="sr-only">Filter by availability</label>
+              <select id="availability-filter" class="min-h-[44px] w-full rounded-md border border-outline-variant bg-surface px-3.5 py-2.5 text-body-md text-on-surface focus:border-secondary focus:outline-none focus:ring-2 focus:ring-secondary/20">
+                <option value="all">All Availability</option>
+                <option value="available">Available Now</option>
+                <option value="borrowed">Waitlist Only</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Category Pills -->
+          <div id="categories" class="flex flex-wrap items-center gap-2" role="group" aria-label="Book categories">
+            <button type="button" data-cat="all" class="cat-pill min-h-10 px-4 py-1.5 rounded-full bg-primary text-on-primary font-label text-label-md transition-colors duration-state-change">All Categories</button>
+            <button type="button" data-cat="Programming" class="cat-pill min-h-10 px-4 py-1.5 rounded-full bg-surface-container-low text-on-surface-variant hover:bg-surface-container font-label text-label-md transition-colors duration-state-change">Programming</button>
+            <button type="button" data-cat="Computer Science" class="cat-pill min-h-10 px-4 py-1.5 rounded-full bg-surface-container-low text-on-surface-variant hover:bg-surface-container font-label text-label-md transition-colors duration-state-change">Computer Science</button>
+            <button type="button" data-cat="Mathematics" class="cat-pill min-h-10 px-4 py-1.5 rounded-full bg-surface-container-low text-on-surface-variant hover:bg-surface-container font-label text-label-md transition-colors duration-state-change">Mathematics</button>
+            <button type="button" data-cat="Science" class="cat-pill min-h-10 px-4 py-1.5 rounded-full bg-surface-container-low text-on-surface-variant hover:bg-surface-container font-label text-label-md transition-colors duration-state-change">Science</button>
+            <button type="button" data-cat="Fiction" class="cat-pill min-h-10 px-4 py-1.5 rounded-full bg-surface-container-low text-on-surface-variant hover:bg-surface-container font-label text-label-md transition-colors duration-state-change">Fiction</button>
+            <button type="button" data-cat="History" class="cat-pill min-h-10 px-4 py-1.5 rounded-full bg-surface-container-low text-on-surface-variant hover:bg-surface-container font-label text-label-md transition-colors duration-state-change">History</button>
+            <button type="button" data-cat="Competitive Exams" class="cat-pill min-h-10 px-4 py-1.5 rounded-full bg-surface-container-low text-on-surface-variant hover:bg-surface-container font-label text-label-md transition-colors duration-state-change">Competitive Exams</button>
+          </div>
+        </section>
+
+        <!-- Results Header -->
+        <div class="flex items-center justify-between gap-2">
+          <p id="results-count" class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Showing 6 books</p>
+          <span class="font-mono text-mono-md text-on-surface-variant" data-design-text-token="mono-md">Sorted by Popularity</span>
+        </div>
+
+        <!-- Book Grid -->
+        <section id="book-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-md lg:gap-gutter-lg items-stretch">
+          <!-- Book 1: R.K. Narayan -->
+          <article class="book-card h-full bg-surface-container-lowest border border-outline-variant/60 rounded-lg p-gutter-md shadow-[0_2px_12px_rgba(1,45,29,0.05)] flex flex-col justify-between gap-gutter-md" data-title="malgudi days" data-author="r.k. narayan" data-isbn="9788185986173" data-cat="Fiction" data-lang="English" data-avail="available">
+            <div class="flex gap-gutter-md">
+              <a href="../book-details/BookDetails.html" class="w-24 h-32 rounded bg-surface-container-low overflow-hidden shrink-0 block">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrA2aXzto0ibb7R_ikUA6wijKzPEm0C5TVrrxqAKVWrLfWHWfkQdQu6GQ4S4VcLnLK2MRBp0mLtmv5fmED9NaNM3Cf1r_hHH4HOc2_3mTPQCk20s9ARJ7YOEIgaS4dqtmF5saTK6l0HYg5MFwHiJtuTHrTZPR2CPKJYS6-g79DQr5DchI6CnmtMv_1F3PoKreQBWOAzrROZKs9pMioZPT2EHYsMT85iYjvbBM9vsXs4VwmqF2tTrxg" alt="Malgudi Days" class="w-full h-full object-cover" data-stitch-original-src="3e428e9de8e2dc27===../../images/cover_malgudi.jpg">
+              </a>
+              <div class="flex flex-col gap-1 min-w-0">
+                <span class="font-label text-label-sm text-secondary">Fiction · English</span>
+                <h2 class="font-title text-title-md text-on-surface">Malgudi Days</h2>
+                <p class="font-body text-body-sm text-on-surface-variant">R.K. Narayan</p>
+                <p class="font-mono text-body-sm text-on-surface-variant mt-1 tabular-nums">ISBN 978-81-85986-17-3</p>
+              </div>
+            </div>
+            <footer class="pt-3 border-t border-outline-variant/40 flex items-center justify-between gap-2">
+              <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">4 Copies Available</span>
+              <a href="../book-details/BookDetails.html" class="inline-flex items-center justify-center min-h-[40px] px-4 rounded-md bg-primary text-on-primary font-label text-label-md hover:bg-primary-container">Borrow Book</a>
+            </footer>
+          </article>
+
+          <!-- Book 2: Ruskin Bond -->
+          <article class="book-card h-full bg-surface-container-lowest border border-outline-variant/60 rounded-lg p-gutter-md shadow-[0_2px_12px_rgba(1,45,29,0.05)] flex flex-col justify-between gap-gutter-md" data-title="the room on the roof" data-author="ruskin bond" data-isbn="9780143333388" data-cat="Fiction" data-lang="English" data-avail="available">
+            <div class="flex gap-gutter-md">
+              <a href="../book-details/BookDetails.html" class="w-24 h-32 rounded bg-surface-container-low overflow-hidden shrink-0 block">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrA53KHHUSIVFvSHqG3kIGWc-vtwfV_yL2J6HuIVEYcAlCTfD5V-Ky8W1vfVrETbIswr3gCzym4a1CJ3vSjBZz8YFfe_RvfvgBdpT_Ni7NcA-ukIoSv0ljLzJMpP8blXQtUeXpEqgqBVh8VSaNz0xaZw93Zam4JMTkmYnqj2YwuY-Obe5ipW_wkmbF9xkcyf_ISXFxWjB_wU6kmYhB1wlFmDwxBtfee6LdND8nQbwQvxgh78p7k" alt="The Room on the Roof" class="w-full h-full object-cover" data-stitch-original-src="07ca536689f57205===../../images/cover_rusty.jpg">
+              </a>
+              <div class="flex flex-col gap-1 min-w-0">
+                <span class="font-label text-label-sm text-secondary">Fiction · English</span>
+                <h2 class="font-title text-title-md text-on-surface">The Room on the Roof</h2>
+                <p class="font-body text-body-sm text-on-surface-variant">Ruskin Bond</p>
+                <p class="font-mono text-body-sm text-on-surface-variant mt-1 tabular-nums">ISBN 978-01-43333-38-8</p>
+              </div>
+            </div>
+            <footer class="pt-3 border-t border-outline-variant/40 flex items-center justify-between gap-2">
+              <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">2 Copies Available</span>
+              <a href="../book-details/BookDetails.html" class="inline-flex items-center justify-center min-h-[40px] px-4 rounded-md bg-primary text-on-primary font-label text-label-md hover:bg-primary-container">Borrow Book</a>
+            </footer>
+          </article>
+
+          <!-- Book 3: Chetan Bhagat -->
+          <article class="book-card h-full bg-surface-container-lowest border border-outline-variant/60 rounded-lg p-gutter-md shadow-[0_2px_12px_rgba(1,45,29,0.05)] flex flex-col justify-between gap-gutter-md" data-title="five point someone" data-author="chetan bhagat" data-isbn="9788129135490" data-cat="Fiction" data-lang="English" data-avail="borrowed">
+            <div class="flex gap-gutter-md">
+              <a href="../book-details/BookDetails.html" class="w-24 h-32 rounded bg-surface-container-low overflow-hidden shrink-0 block">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrA2aXzto0ibb7R_ikUA6wijKzPEm0C5TVrrxqAKVWrLfWHWfkQdQu6GQ4S4VcLnLK2MRBp0mLtmv5fmED9NaNM3Cf1r_hHH4HOc2_3mTPQCk20s9ARJ7YOEIgaS4dqtmF5saTK6l0HYg5MFwHiJtuTHrTZPR2CPKJYS6-g79DQr5DchI6CnmtMv_1F3PoKreQBWOAzrROZKs9pMioZPT2EHYsMT85iYjvbBM9vsXs4VwmqF2tTrxg" alt="Five Point Someone" class="w-full h-full object-cover" data-stitch-original-src="3e428e9de8e2dc27===../../images/cover_malgudi.jpg">
+              </a>
+              <div class="flex flex-col gap-1 min-w-0">
+                <span class="font-label text-label-sm text-secondary">Fiction · English</span>
+                <h2 class="font-title text-title-md text-on-surface">Five Point Someone</h2>
+                <p class="font-body text-body-sm text-on-surface-variant">Chetan Bhagat</p>
+                <p class="font-mono text-body-sm text-on-surface-variant mt-1 tabular-nums">ISBN 978-81-29135-49-0</p>
+              </div>
+            </div>
+            <footer class="pt-3 border-t border-outline-variant/40 flex items-center justify-between gap-2">
+              <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">All Issued</span>
+              <a href="../book-details/BookDetails.html" class="inline-flex items-center justify-center min-h-[40px] px-4 rounded-md bg-secondary-container text-on-secondary-container font-label text-label-md hover:bg-surface-variant">Join Waitlist</a>
+            </footer>
+          </article>
+
+          <!-- Book 4: Computer Science -->
+          <article class="book-card h-full bg-surface-container-lowest border border-outline-variant/60 rounded-lg p-gutter-md shadow-[0_2px_12px_rgba(1,45,29,0.05)] flex flex-col justify-between gap-gutter-md" data-title="introduction to algorithms" data-author="thomas cormen" data-isbn="9788120340077" data-cat="Computer Science" data-lang="English" data-avail="available">
+            <div class="flex gap-gutter-md">
+              <a href="../book-details/BookDetails.html" class="w-24 h-32 rounded bg-surface-container-low overflow-hidden shrink-0 block">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBNJSyFCkP0mL-7Eiw3joahmEtFNKsSvbpK0obxtFmwVHfVdLkAOWfAq9ezkOmJOKfm4EKwSJ9-enG8udVbQsR5DB80iZS8FQnpPL4artnqxyNiN-7XWyzdYINLW578oalvbmtnNoZpdsmVyNcm0zmTD8XvaJMn5tSRzPM_R23H-_uNyVD36K28wJWJ2TF2dsi0Ga3jjtKcjkiM9Xr5uVUTxm2pqaCBoMCqvDA83DUILmr85XMFiIFIgcs" alt="Introduction to Algorithms" class="w-full h-full object-cover" data-stitch-original-src="867293765fc28b6c===../../images/cover_algorithms.jpg">
+              </a>
+              <div class="flex flex-col gap-1 min-w-0">
+                <span class="font-label text-label-sm text-secondary">Computer Science · English</span>
+                <h2 class="font-title text-title-md text-on-surface">Introduction to Algorithms</h2>
+                <p class="font-body text-body-sm text-on-surface-variant">Cormen, Leiserson &amp; Rivest</p>
+                <p class="font-mono text-body-sm text-on-surface-variant mt-1 tabular-nums">ISBN 978-81-20340-07-7</p>
+              </div>
+            </div>
+            <footer class="pt-3 border-t border-outline-variant/40 flex items-center justify-between gap-2">
+              <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">6 Copies Available</span>
+              <a href="../book-details/BookDetails.html" class="inline-flex items-center justify-center min-h-[40px] px-4 rounded-md bg-primary text-on-primary font-label text-label-md hover:bg-primary-container">Borrow Book</a>
+            </footer>
+          </article>
+
+          <!-- Book 5: Hindi -->
+          <article class="book-card h-full bg-surface-container-lowest border border-outline-variant/60 rounded-lg p-gutter-md shadow-[0_2px_12px_rgba(1,45,29,0.05)] flex flex-col justify-between gap-gutter-md" data-title="godaan" data-author="munshi premchand" data-isbn="9788171820023" data-cat="Fiction" data-lang="Hindi" data-avail="available">
+            <div class="flex gap-gutter-md">
+              <a href="../book-details/BookDetails.html" class="w-24 h-32 rounded bg-surface-container-low overflow-hidden shrink-0 block">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBkeBrorss4ckHqGps1_ZZmjA18rsNvO2EOy8VyiKNlGEk-tet4epI7OirfWoHCtXOE2Zn7BdClPWEgUp8sBCrAD_k-5w0Ub0T_jf080wp5OLF-NLHTW2M83S4bBVevaHBTl2ASXQLYkf9jJnuWD0etJLvOKPwj_jDLrnyJjsnNOoUSNht5oc27ayRBPTVC9oy5qxafRpHQIB0oQj3xk9l8dH4LnBoMSwL7XrpUL4BTSW5CbdY" alt="Godaan" class="w-full h-full object-cover" data-stitch-original-src="f8fa2e218ab17d57===../../images/cover_godan.jpg">
+              </a>
+              <div class="flex flex-col gap-1 min-w-0">
+                <span class="font-label text-label-sm text-secondary">Fiction · Hindi</span>
+                <h2 class="font-title text-title-md text-on-surface">Godaan (गोदान)</h2>
+                <p class="font-body text-body-sm text-on-surface-variant">Munshi Premchand</p>
+                <p class="font-mono text-body-sm text-on-surface-variant mt-1 tabular-nums">ISBN 978-81-71820-02-3</p>
+              </div>
+            </div>
+            <footer class="pt-3 border-t border-outline-variant/40 flex items-center justify-between gap-2">
+              <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">5 Copies Available</span>
+              <a href="../book-details/BookDetails.html" class="inline-flex items-center justify-center min-h-[40px] px-4 rounded-md bg-primary text-on-primary font-label text-label-md hover:bg-primary-container">Borrow Book</a>
+            </footer>
+          </article>
+
+          <!-- Book 6: Tamil History -->
+          <article class="book-card h-full bg-surface-container-lowest border border-outline-variant/60 rounded-lg p-gutter-md shadow-[0_2px_12px_rgba(1,45,29,0.05)] flex flex-col justify-between gap-gutter-md" data-title="ponniyin selvan" data-author="kalki krishnamurthy" data-isbn="9788184762013" data-cat="History" data-lang="Tamil" data-avail="available">
+            <div class="flex gap-gutter-md">
+              <a href="../book-details/BookDetails.html" class="w-24 h-32 rounded bg-surface-container-low overflow-hidden shrink-0 block">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrD11DioqCZco_bA8vQg3_CgQswLbXUrkcW2ZTY6907l797778VtJEYZW44j_02j592oXcU8V02MeujqRY_II_-PnjvDilQK5C3302Hqs5HlUDmjN8AY0uHaLNXqAcBRG3u5nZQDelU3bcd-IygRlv-kdP9KhNsN6h9lH_QcD5ug4OmOxnc2drt56VF66Y_-xVPY1upusuubbaNP1XUPkGDCRlj3P1w8dqO1-RdIC5NxrOFOQUaAe1gw" alt="Ponniyin Selvan" class="w-full h-full object-cover" data-stitch-original-src="200cb638f4faaa95===../../images/cover_ponniyin.jpg">
+              </a>
+              <div class="flex flex-col gap-1 min-w-0">
+                <span class="font-label text-label-sm text-secondary">History · Tamil</span>
+                <h2 class="font-title text-title-md text-on-surface">Ponniyin Selvan (பொன்னியின் செல்வன்)</h2>
+                <p class="font-body text-body-sm text-on-surface-variant">Kalki Krishnamurthy</p>
+                <p class="font-mono text-body-sm text-on-surface-variant mt-1 tabular-nums">ISBN 978-81-84762-01-3</p>
+              </div>
+            </div>
+            <footer class="pt-3 border-t border-outline-variant/40 flex items-center justify-between gap-2">
+              <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">3 Copies Available</span>
+              <a href="../book-details/BookDetails.html" class="inline-flex items-center justify-center min-h-[40px] px-4 rounded-md bg-primary text-on-primary font-label text-label-md hover:bg-primary-container">Borrow Book</a>
+            </footer>
+          </article>
+        </section>
+      </div>
+    </main>
+
+    <!-- Mobile Bottom Navigation Bar -->
+    <nav aria-label="Mobile navigation" class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-surface-container-lowest border-t border-outline-variant/60 px-2 py-1.5 grid grid-cols-5 gap-1">
+      <a href="../dashboard/Dashboard.html" class="flex flex-col items-center justify-center min-h-[48px] rounded-md text-on-surface-variant">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">dashboard</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Home</span>
+      </a>
+      <a href="../explore-books/ExploreBooks.html" class="flex flex-col items-center justify-center min-h-[48px] rounded-md text-primary" aria-current="page">
+        <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">explore</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Explore</span>
+      </a>
+      <a href="../my-borrowings/MyBorrowings.html" class="flex flex-col items-center justify-center min-h-[48px] rounded-md text-on-surface-variant">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu_book</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Loans</span>
+      </a>
+      <a href="#wishlist" class="flex flex-col items-center justify-center min-h-[48px] rounded-md text-on-surface-variant">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">favorite</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Wishlist</span>
+      </a>
+      <a href="#profile" class="flex flex-col items-center justify-center min-h-[48px] rounded-md text-on-surface-variant">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">person</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Profile</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      const searchInput = document.getElementById('catalog-search');
+      const langSelect = document.getElementById('language-filter');
+      const availSelect = document.getElementById('availability-filter');
+      const pills = document.querySelectorAll('.cat-pill');
+      const cards = document.querySelectorAll('.book-card');
+      const countEl = document.getElementById('results-count');
+      let activeCat = 'all';
+
+      function applyFilters() {
+        const q = (searchInput.value || '').trim().toLowerCase();
+        const lang = langSelect.value;
+        const avail = availSelect.value;
+        let visible = 0;
+
+        cards.forEach((card) => {
+          const matchQ = !q || card.dataset.title.includes(q) || card.dataset.author.includes(q) || card.dataset.isbn.includes(q);
+          const matchCat = activeCat === 'all' || card.dataset.cat === activeCat;
+          const matchLang = lang === 'all' || card.dataset.lang === lang;
+          const matchAvail = avail === 'all' || card.dataset.avail === avail;
+          const show = matchQ && matchCat && matchLang && matchAvail;
+          card.hidden = !show;
+          if (show) visible++;
+        });
+        countEl.textContent = 'Showing ' + visible + (visible === 1 ? ' book' : ' books');
+      }
+
+      searchInput.addEventListener('input', applyFilters);
+      langSelect.addEventListener('change', applyFilters);
+      availSelect.addEventListener('change', applyFilters);
+      pills.forEach((pill) => {
+        pill.addEventListener('click', () => {
+          activeCat = pill.dataset.cat;
+          pills.forEach((p) => {
+            p.classList.remove('bg-primary', 'text-on-primary');
+            p.classList.add('bg-surface-container-low', 'text-on-surface-variant');
+          });
+          pill.classList.remove('bg-surface-container-low', 'text-on-surface-variant');
+          pill.classList.add('bg-primary', 'text-on-primary');
+          applyFilters();
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

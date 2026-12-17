@@ -1,0 +1,6 @@
+{
+  "name": "BookNest India",
+  "description": "Fergusson College Central Library portal for exploring, borrowing, and managing academic, competitive exam, and regional literature books.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
